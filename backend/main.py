@@ -70,7 +70,11 @@ _COOKIE_OPTS: dict[str, Any] = {
     "httponly": True,
     "samesite": "lax",
     "path": "/",
+    # Set COOKIE_SECURE=true when the site is served over HTTPS (production); leave unset for local http dev
+    "secure": os.getenv("COOKIE_SECURE", "").lower() in ("1", "true", "yes"),
 }
+
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_MB", "15")) * 1024 * 1024
 
 
 def _log_timings(timings: dict[str, float], note: str = "") -> str:
@@ -232,6 +236,12 @@ def predict(
 
     if not image.filename:
         raise HTTPException(status_code=400, detail="An image file is required")
+
+    if image.size is not None and image.size > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Image is too large (max {MAX_UPLOAD_BYTES // (1024 * 1024)} MB)",
+        )
 
     if not image.file.read(1):
         raise HTTPException(status_code=400, detail="The uploaded image is empty")
