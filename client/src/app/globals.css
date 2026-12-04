@@ -48,7 +48,20 @@
   }
 }
 
+/* Tiny font whose only glyphs are filled squares, mapped over the characters
+   browsers use to mask password fields (U+2022 bullet, U+25CF circle). This
+   keeps type="password" (autofill, password managers) but shows boxes. */
+@font-face {
+  font-family: "PwMaskBox";
+  src: url("/fonts/pw-mask-box.ttf") format("truetype");
+  unicode-range: U+2022, U+25CF, U+2B24;
+}
+
 @layer base {
+  input[type="password"] {
+    font-family: "PwMaskBox", var(--font-inter), system-ui, sans-serif;
+    letter-spacing: 0.04em;
+  }
   html {
     color-scheme: light;
   }
