@@ -2,6 +2,8 @@
 const nextConfig = {
   experimental: {
     agentFeedback: true,
+    // Phone photos can exceed the default 10 MB proxy body limit; the backend enforces its own cap (MAX_UPLOAD_MB)
+    proxyClientMaxBodySize: "20mb",
   },
   cacheComponents: true,
   partialPrefetching: true,

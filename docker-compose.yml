@@ -37,6 +37,8 @@ services:
       # Special characters in POSTGRES_PASSWORD must be URL-encoded here
       DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/sockcheck
       AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?set AUTH_SECRET_KEY in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-15}
       R2_USER_BUCKET: ${R2_USER_BUCKET:-}
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
@@ -45,7 +47,7 @@ services:
       - ./models:/models:ro
       - hf-cache:/hf-cache
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     healthcheck:
       # Any HTTP answer (401 from /auth/me included) means the app is up
       test: ["CMD", "python", "-c", "import urllib.request, urllib.error\ntry:\n    urllib.request.urlopen('http://localhost:8000/auth/me')\nexcept urllib.error.HTTPError:\n    pass"]
@@ -62,7 +64,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
 
 volumes:
   pgdata:
