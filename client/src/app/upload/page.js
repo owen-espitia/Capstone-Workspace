@@ -155,7 +155,32 @@ export default function UploadPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <span className="label">Image</span>
+          {/* z-20 keeps the tooltip above the drop zone's overlapping padding wrapper */}
+          <div className="relative z-20 flex w-fit items-center gap-2">
+            <span className="label">Image</span>
+            <span className="group relative inline-flex">
+              <button
+                type="button"
+                aria-label="Photo requirements"
+                aria-describedby="image-info-tip"
+                className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-ink font-mono text-[0.65rem] leading-none transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                i
+              </button>
+              <span
+                id="image-info-tip"
+                role="tooltip"
+                className="pointer-events-none absolute top-full left-0 z-20 mt-2 w-72 border border-ink bg-paper p-3 text-sm leading-6 opacity-0 shadow-[4px_4px_0_0_var(--ink)] transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+              >
+                <span className="eyebrow mb-1 block text-brand">For best results</span>
+                <ul className="list-disc space-y-1 pl-4">
+                  <li>Lay the clothing as flat as possible.</li>
+                  <li>Keep the entire garment within the image boundaries.</li>
+                  <li>Only shirts, jackets and pants are supported right now.</li>
+                </ul>
+              </span>
+            </span>
+          </div>
           {/* Negative margin = padding, so the burst has room without shifting the layout */}
           <div className="relative -m-6 p-6">
           {burstKey > 0 && (
